@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Shreya ❤️</title>
+  <meta name="description" content="A birthday surprise page for Shreya" />
+  <style>
+    :root {
+      --bg1: #fff5f7;
+      --bg2: #ffe4ec;
+      --card: rgba(255,255,255,0.78);
+      --text: #4b244a;
+      --muted: #7b4c73;
+      --accent: #ff4f87;
+      --accent-2: #ff8fb1;
+      --shadow: 0 20px 50px rgba(162, 61, 110, 0.18);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #ffdbe7 0%, transparent 30%),
+        radial-gradient(circle at top right, #ffeef4 0%, transparent 28%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 79, 135, 0.18);
+      animation: floatUp linear infinite;
+      font-size: 22px;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      to { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 24px));
+      margin: 0 auto;
+      padding: 24px 0 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px 0;
+    }
+
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .hero-card {
+      width: min(820px, 100%);
+      padding: 32px 22px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,0.65);
+    }
+
+    h1 {
+      font-size: clamp(36px, 7vw, 72px);
+      line-height: 1.05;
+      margin: 0 0 14px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), #d84a85, #ff7ca8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: clamp(16px, 2.3vw, 20px);
+      color: var(--muted);
+      margin: 0 auto 22px;
+      max-width: 700px;
+      line-height: 1.7;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    button, .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      box-shadow: 0 12px 24px rgba(255, 79, 135, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.9);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    button:hover, .btn:hover { transform: translateY(-2px); }
+
+    .section {
+      margin-top: 26px;
+      padding: 26px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 4vw, 34px);
+      margin: 0 0 18px;
+      text-align: center;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .photo {
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffdce7, #fff4f8);
+      border: 1px dashed rgba(255,79,135,0.35);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      text-align: center;
+      padding: 18px;
+      font-weight: 600;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .date-pill {
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffe3ec, #fff8fa);
+      color: #b13a6b;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .note {
+      font-size: 18px;
+      line-height: 1.9;
+      color: var(--muted);
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+      white-space: pre-line;
+    }
+
+    .reveal-box {
+      display: none;
+      margin-top: 18px;
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(255,244,248,0.96));
+      border: 1px solid rgba(255,255,255,0.9);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .reveal-box.show {
+      display: block;
+      animation: pop .4s ease;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: scale(.97) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .count-card {
+      padding: 18px 8px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.9);
+      text-align: center;
+    }
+
+    .count-card .num {
+      display: block;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .count-card .label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 10px 10px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .photo-grid,
+      .countdown { grid-template-columns: 1fr 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .hero-card { padding: 26px 16px; }
+      .section { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-card glass">
+        <div class="eyebrow">❤️ For my favorite person in the world</div>
+        <h1>
+          Happy Birthday,<br>
+          <span class="gradient-text">Shreya</span>
+        </h1>
+        <p class="subtitle">
+          This is your first birthday after we met, and I wanted to make something just for you. From 02 July 2025 to now, every moment with you has felt close to my heart.
+          Even from far away, every moment with you feels close to my heart.
+        </p>
+
+        <div class="cta-row">
+          <a href="#memories" class="btn btn-secondary">See our memories</a>
+          <button class="btn btn-primary" id="surpriseBtn">Click for your surprise</button>
+        </div>
+
+        <div class="reveal-box" id="revealBox">
+          <h2 style="margin-top:0;">My message for you 💌</h2>
+          <p class="note" id="mainLetter">Happy Birthday, my love.
+
+This is your first birthday after coming into my life, and that makes today extra special for me. Since 02 July 2025, life has felt softer, sweeter, and more beautiful because of you. And since 07 August 2025, when we became official, every dream of mine has had your name in it.
+
+Even though we are far away right now, you are with me in every thought, every smile, and every plan for the future. I can't wait for the day I celebrate your birthday beside you, not through a screen.
+
+You are my favorite person, my peace, and my forever. I love the little things that make you you — your love for 5 Star and chocolate with peanuts, rasgulla, dosa, grilled sandwiches, your favorite orange color, your love for horror-adventure-comedy movies, and even your Bella Vita Rose and Date perfume.
+
+I may not be beside you tonight, but my heart is. And now I’m counting down not just birthdays, but the days until our marriage on 19 January 2027.
+
+Happy 22nd birthday, meri jaan.
+
+I love you so much.
+— Chetan ❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section glass">
+      <h2 class="section-title">Countdown to our marriage day 💍</h2>
+      <div class="countdown" id="countdown">
+        <div class="count-card"><span class="num" id="days">0</span><span class="label">Days</span></div>
+        <div class="count-card"><span class="num" id="hours">0</span><span class="label">Hours</span></div>
+        <div class="count-card"><span class="num" id="minutes">0</span><span class="label">Minutes</span></div>
+        <div class="count-card"><span class="num" id="seconds">0</span><span class="label">Seconds</span></div>
+      </div>
+    </section>
+
+    <section class="section glass" id="memories">
+      <h2 class="section-title">Our favorite memories 📸</h2>
+      <div class="photo-grid">
+        <div class="photo">
+          <!-- Replace photo1.jpg with your real image file -->
+          <img src="photo1.jpg" alt="Chetan and Shreya memory 1" onerror="this.parentElement.innerHTML='Add your first photo here<br><small>Rename your image to photo1.jpg</small>'">
+        </div>
+        <div class="photo">
+          <!-- Replace photo2.jpg with your real image file -->
+          <img src="photo2.jpg" alt="Chetan and Shreya memory 2" onerror="this.parentElement.innerHTML='Add your second photo here<br><small>Rename your image to photo2.jpg</small>'">
+        </div>
+      </div>
+    </section>
+
+    <section class="section glass">
+      <h2 class="section-title">The timeline of us 💞</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="date-pill">02 JUL 2025</div>
+          <div>
+            <h3>The day we met</h3>
+            <p>02 July 2025 will always stay close to my heart. I didn’t know that day would become the beginning of something so beautiful, calm, and life-changing for me.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="date-pill">07 AUG 2025</div>
+          <div>
+            <h3>The day we became official</h3>
+            <p>07 August 2025 was the day my heart got its favorite answer. Since then, loving you has felt natural, easy, and like the most beautiful part of my life.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="date-pill">19 JAN 2027</div>
+          <div>
+            <h3>The day I marry my favorite person</h3>
+            <p>And now every countdown feels sweeter, because it brings me closer to 19 January 2027 — the day I get to call you mine forever, not just in my heart but in this whole world too.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section glass">
+      <h2 class="section-title">Things that remind me of you 🌷</h2>
+      <p class="note">• Your favorite 5 Star and chocolate with peanuts
+• Rasgulla, dosa, and grilled sandwiches
+• Your favorite orange color
+• Horror, adventure, and comedy mixed together — just like your fun energy
+• Bella Vita Rose and Date perfume
+• Apple yes, orange no, carrot no
+• The peace I feel every time I talk to you</p>
+    </section>
+
+    <div class="footer">
+      Made with love by Chetan, for Shreya ❤️
+    </div>
+  </div>
+
+  <script>
+    const floatingHearts = document.getElementById('floatingHearts');
+    for (let i = 0; i < 24; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['❤', '♡', '♥'][Math.floor(Math.random() * 3)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (8 + Math.random() * 10) + 's';
+      heart.style.animationDelay = (Math.random() * 12) + 's';
+      heart.style.fontSize = (14 + Math.random() * 22) + 'px';
+      floatingHearts.appendChild(heart);
+    }
+
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const revealBox = document.getElementById('revealBox');
+    surpriseBtn.addEventListener('click', () => {
+      revealBox.classList.toggle('show');
+      if (revealBox.classList.contains('show')) {
+        revealBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    // Countdown to next March 18 in the visitor's local time.
+    function getTargetDate() {
+      return new Date(2027, 0, 19, 0, 0, 0);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const target = getTargetDate();
+      const diff = target - now;
+
+      const day = 1000 * 60 * 60 * 24;
+      const hour = 1000 * 60 * 60;
+      const minute = 1000 * 60;
+
+      const days = Math.max(0, Math.floor(diff / day));
+      const hours = Math.max(0, Math.floor((diff % day) / hour));
+      const minutes = Math.max(0, Math.floor((diff % hour) / minute));
+      const seconds = Math.max(0, Math.floor((diff % minute) / 1000));
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('minutes').textContent = minutes;
+      document.getElementById('seconds').textContent = seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
